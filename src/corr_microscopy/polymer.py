@@ -1,12 +1,13 @@
-"""Electron-defined sites for the supplied PS/LDPE Fine and Broad fields."""
+"""Mechanical phase differentiation and independent electron-defined sites in PS/LDPE."""
 
 from typing import NamedTuple
 
 import numpy as np
 from scipy import ndimage as ndi
 from skimage.feature import match_template
+from skimage.filters import threshold_otsu
 
-from .io import Sample
+from .io import Channel, Sample
 from .registration import resample_channel
 
 
@@ -160,3 +161,19 @@ def supported_sites(
             site for site in regions if support[site.cyan | site.orange].all()
         ]
     return result
+
+
+def classify_stiffness(
+    pair: list[Channel], sigma: float = 3
+) -> tuple[np.ndarray, float, list[np.ndarray], list[float]]:
+    """Label repeatable low (1) and high (2) responses, leaving disagreement at zero."""
+    if len(pair) != 2 or pair[0].shape != pair[1].shape:
+        raise ValueError("Expected trace and retrace on matching rasters")
+    filtered = [ndi.gaussian_filter(ch.data.astype(float), sigma) for ch in pair]
+    if any(not np.isfinite(z).all() or np.ptp(z) == 0 for z in filtered):
+        raise ValueError("Both stiffness passes need finite, varying signals.")
+    thresholds = [threshold_otsu(z) for z in filtered]
+    low, reverse = [z < t for z, t in zip(filtered, thresholds)]
+    labels = np.where(low == reverse, np.where(low, 1, 2), 0)
+    iou = np.count_nonzero(low & reverse) / np.count_nonzero(low | reverse)
+    return labels, iou, filtered, thresholds

@@ -16,7 +16,7 @@ Where should we measure next? We compare each feature with nearby material, test
 | [PS/LDPE](notebooks/polymer_report.ipynb) · Do mechanical domains coincide with electron features? | FIRE stiffness classes match 23/23 Fine pairs and 6/9 positions on one Broad boundary. Chemical identity remains open. | AFM-IR spectra from paired cores and rings. |
 | [Nb₃Sn wire](notebooks/wire_report.ipynb) · How is the cross-section organized? | A Cu-rich annulus surrounds the patterned interior. Nine complete Nb-bearing bundles appear in a separate detailed field. Its location on the overview remains unverified. | A 59 µm AFM transect and EDS spectra at the overview boundary with shared landmarks. |
 
-The walkthrough draws six figures directly from the three reports, including the nominal and registered EDS comparison for brass. It can run without raw data. The wire report separates successful local SE–Nb alignment from the unresolved placement between scales.
+The walkthrough draws six figures directly from the three reports, including the nominal and registered EDS comparison for brass. A regression test checks that these figures match the saved originals. It can run without raw data. The wire report separates successful local SE–Nb alignment from the unresolved placement between scales.
 
 ## Review and reproduce
 
