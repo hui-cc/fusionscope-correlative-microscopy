@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Microscopy data
+data/
+*.fsexp
+*.tif
+*.tiff
+*.npy
+*.npz
+
+# Downloaded microscopy dataset archives
+FusionScope_Hackathon_*.zip
+
+# Local archive of standalone plots and inspection logs
+reports/archive/

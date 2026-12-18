@@ -1,0 +1,26 @@
+[project]
+name = "corr-microscopy"
+version = "0.1.0"
+description = "Correlative SEM, EDS and AFM analysis for MicHack3 challenge 1.22"
+readme = "README.md"
+authors = [{name = "Hui Chen"}]
+requires-python = ">=3.10"
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "scikit-image>=0.25.2",
+    "scikit-learn>=1.7.2",
+    "scipy>=1.15.3",
+    "tifffile>=2025.5.10",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
