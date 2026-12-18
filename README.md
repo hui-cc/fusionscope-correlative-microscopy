@@ -24,7 +24,7 @@ Start with the [general workflow notebook](notebooks/general_workflow.ipynb). Th
 
 1. [Two-page summary](https://hui-cc.github.io/fusionscope-correlative-microscopy/Project-summary.pdf) · Key findings and recommended measurements.
 2. [Two-minute video](https://hui-cc.github.io/fusionscope-correlative-microscopy/) · A narrated tour of the evidence.
-3. [Three-case walkthrough](notebooks/material_characterization.ipynb) · Six figures drawn directly from the material reports.
+3. [Three-case walkthrough](https://hui-cc.github.io/fusionscope-correlative-microscopy/walkthrough.html) · Six figures from the reports, also available in the [executed notebook](notebooks/material_characterization.ipynb).
 
 ## Installation and reproducibility
 
